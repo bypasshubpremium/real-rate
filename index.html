@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="A shop offers 1,000 today or 12 payments of 100. See what the payments cost per year. The numbers stay in the page.">
+  <title>Real rate</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Real rate</h1>
+    <p>A shop offers 1,000 today or 12 payments of 100. What do the payments cost per year?</p>
+  </header>
+  <noscript><p class="notice">This page needs JavaScript.</p></noscript>
+  <main>
+    <section class="offer" aria-labelledby="offer-title">
+      <h2 id="offer-title">The offer</h2>
+      <p id="link-problem" class="problem" role="status"></p>
+
+      <div class="field whole">
+        <label for="cash">Cash price</label>
+        <input type="text" id="cash" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="cash-note cash-problem">
+        <p id="cash-note" class="note" role="status"></p>
+        <p id="cash-problem" class="problem" role="status"></p>
+      </div>
+      <div class="field">
+        <label for="count">Number of payments</label>
+        <input type="text" id="count" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="count-note count-problem">
+        <p id="count-note" class="note" role="status"></p>
+        <p id="count-problem" class="problem" role="status"></p>
+      </div>
+      <div class="field">
+        <label for="payment">Each payment</label>
+        <input type="text" id="payment" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="payment-note payment-problem">
+        <p id="payment-note" class="note" role="status"></p>
+        <p id="payment-problem" class="problem" role="status"></p>
+      </div>
+      <fieldset class="whole">
+        <legend>First payment</legend>
+        <label class="choice"><input type="radio" name="first" id="first-month" autocomplete="off" checked> In one month</label>
+        <label class="choice"><input type="radio" name="first" id="first-today" autocomplete="off"> Today</label>
+      </fieldset>
+      <div class="field">
+        <label for="down">Down payment, if any</label>
+        <input type="text" id="down" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="down-note down-problem">
+        <p id="down-note" class="note" role="status"></p>
+        <p id="down-problem" class="problem" role="status"></p>
+      </div>
+      <div class="field">
+        <label for="fee">Fee paid today, if any</label>
+        <input type="text" id="fee" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fee-note fee-problem">
+        <p id="fee-note" class="note" role="status"></p>
+        <p id="fee-problem" class="problem" role="status"></p>
+      </div>
+      <div class="field whole earnings">
+        <label for="earn">I could earn this % a year on my money</label>
+        <input type="text" id="earn" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="earn-hint earn-note earn-problem">
+        <p id="earn-hint" class="hint">Optional. An effective yearly rate. Inflation can go here instead.</p>
+        <p id="earn-note" class="note" role="status"></p>
+        <p id="earn-problem" class="problem" role="status"></p>
+      </div>
+      <div class="share whole">
+        <button type="button" id="copy">Copy link to this</button>
+        <p id="copy-status" role="status"></p>
+        <input type="text" id="link" readonly aria-label="Link to these numbers" hidden>
+      </div>
+    </section>
+
+    <section class="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title">What it costs</h2>
+      <p id="waiting"></p>
+      <div id="result" hidden>
+        <div aria-live="polite" aria-atomic="true">
+          <p id="headline"></p>
+          <p id="headline-note" class="explain"><strong>Effective yearly rate.</strong> The monthly rate over a year, with each month's interest adding to the next.</p>
+        </div>
+        <div id="nominal-block">
+          <p id="nominal"></p>
+          <p class="explain"><strong>Nominal yearly rate.</strong> The monthly rate times 12, nothing compounded. Lenders may quote either one.</p>
+        </div>
+        <p id="summary"></p>
+        <dl id="rows"></dl>
+        <div id="comparison" aria-live="polite"></div>
+      </div>
+      <p class="private">The numbers stay in this page. Nothing is saved or sent. They go into a link only when you press the button.</p>
+    </section>
+  </main>
+</body>
+</html>
